@@ -6,10 +6,6 @@
     <key>com.apple.security.app-sandbox</key>
     <false/>
 
-    <!-- 자식 프로세스 실행 (wine64, wineserver) -->
-    <key>com.apple.security.inherit</key>
-    <true/>
-
     <!-- 네트워크: Steam 다운로드, 게임 업데이트 -->
     <key>com.apple.security.network.client</key>
     <true/>

@@ -12,57 +12,106 @@ struct AddGameView: View {
     @State private var launchOptions = LaunchOptions.default
     @State private var showingFileImporter = false
 
+    // CompatibilityDB 매칭 결과
+    @State private var compatEntry: CompatibilityDB.Entry? = nil
+    @State private var didApplyRecommended = false
+
     var body: some View {
         NavigationStack {
             Form {
+                // 게임 정보
                 Section("Game") {
                     TextField("Game name", text: $gameName)
+                        .onChange(of: gameName) { lookupCompatibility() }
 
                     HStack {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(executableURL?.lastPathComponent ?? "No executable selected")
-                            Text(executableURL?.path ?? "Choose a Windows executable.")
+                                .font(.subheadline)
+                            Text(executableURL?.path ?? "Choose a Windows .exe file.")
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                                 .lineLimit(2)
                         }
-
                         Spacer()
-
-                        Button("Choose .exe") {
-                            showingFileImporter = true
-                        }
+                        Button("Choose .exe…") { showingFileImporter = true }
+                            .buttonStyle(.bordered)
                     }
 
                     Picker("Bottle", selection: $selectedBottleID) {
-                        Text("Select a bottle").tag(nil as UUID?)
+                        Text("Select a bottle…").tag(nil as UUID?)
                         ForEach(wineBottleManager.bottles) { bottle in
                             Text(bottle.name).tag(Optional(bottle.id))
                         }
                     }
                 }
 
-                Section("Launch Options") {
+                // CompatibilityDB 매칭 결과
+                if let entry = compatEntry {
+                    Section {
+                        HStack(spacing: 12) {
+                            Text(entry.rating.emoji)
+                                .font(.title2)
+
+                            VStack(alignment: .leading, spacing: 3) {
+                                HStack(spacing: 6) {
+                                    Text(entry.rating.rawValue)
+                                        .font(.subheadline.weight(.semibold))
+                                        .foregroundStyle(ratingColor(entry.rating))
+                                    Text("on \(entry.testedOn) / GPTK \(entry.gptkVersion)")
+                                        .font(.caption)
+                                        .foregroundStyle(.tertiary)
+                                }
+                                Text(entry.notes)
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+
+                            Spacer()
+
+                            if !didApplyRecommended {
+                                Button("Apply") {
+                                    launchOptions = entry.recommendedOptions
+                                    didApplyRecommended = true
+                                }
+                                .buttonStyle(.borderedProminent)
+                                .controlSize(.small)
+                            } else {
+                                Label("Applied", systemImage: "checkmark.circle.fill")
+                                    .font(.caption.weight(.semibold))
+                                    .foregroundStyle(.green)
+                            }
+                        }
+                    } header: {
+                        Text("Compatibility")
+                    } footer: {
+                        Text("Based on community reports. Tap Apply to use recommended settings.")
+                            .font(.caption)
+                    }
+                }
+
+                // 실행 옵션
+                Section {
                     Toggle("Show Metal HUD", isOn: $launchOptions.showMetalHUD)
-                    Toggle("Enable DXR", isOn: $launchOptions.enableDXR)
-                    Toggle("Advertise AVX", isOn: $launchOptions.enableAVX)
-                    Toggle("Enable MetalFX", isOn: $launchOptions.enableMetalFX)
+                    Toggle("Enable DXR (M3+ only)", isOn: $launchOptions.enableDXR)
+                    Toggle("Advertise AVX (macOS 15+)", isOn: $launchOptions.enableAVX)
+                    Toggle("Enable MetalFX Upscaling", isOn: $launchOptions.enableMetalFX)
                     Toggle("Disable ESync", isOn: $launchOptions.disableESync)
+                } header: {
+                    Text("Launch Options")
+                } footer: {
+                    Text("D3DMetal handles DX11/DX12. Install DXVK in the bottle for DX9/DX10 games.")
+                        .font(.caption)
                 }
             }
             .navigationTitle("Add Game")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel", role: .cancel) {
-                        dismiss()
-                    }
+                    Button("Cancel", role: .cancel) { dismiss() }
                 }
-
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Save") {
-                        saveGame()
-                    }
-                    .disabled(!canSave)
+                    Button("Add") { saveGame() }
+                        .disabled(!canSave)
                 }
             }
         }
@@ -71,14 +120,25 @@ struct AddGameView: View {
             allowedContentTypes: [.exe, .item],
             allowsMultipleSelection: false
         ) { result in
-            switch result {
-            case .success(let urls):
+            if case .success(let urls) = result {
                 executableURL = urls.first
-            case .failure:
-                executableURL = nil
+                // 파일명에서 게임 이름 자동 채우기
+                if gameName.isEmpty, let name = urls.first?.deletingPathExtension().lastPathComponent {
+                    gameName = name
+                        .replacingOccurrences(of: "_", with: " ")
+                        .replacingOccurrences(of: "-", with: " ")
+                }
+            }
+        }
+        .onAppear {
+            // 첫 Bottle 자동 선택
+            if selectedBottleID == nil {
+                selectedBottleID = wineBottleManager.bottles.first?.id
             }
         }
     }
+
+    // MARK: - Helpers
 
     private var canSave: Bool {
         !gameName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
@@ -86,10 +146,16 @@ struct AddGameView: View {
         selectedBottleID != nil
     }
 
+    private func lookupCompatibility() {
+        let trimmed = gameName.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard trimmed.count >= 3 else { compatEntry = nil; return }
+        compatEntry = CompatibilityDB.find(name: trimmed)
+            ?? CompatibilityDB.search(query: trimmed).first
+        didApplyRecommended = false
+    }
+
     private func saveGame() {
-        guard let executableURL, let selectedBottleID else {
-            return
-        }
+        guard let executableURL, let selectedBottleID else { return }
 
         let game = Game(
             name: gameName.trimmingCharacters(in: .whitespacesAndNewlines),
@@ -97,19 +163,25 @@ struct AddGameView: View {
             bottleID: selectedBottleID,
             launchOptions: launchOptions
         )
-
         gameLibrary.addGame(game)
         dismiss()
     }
 
     private func windowsPath(for url: URL) -> String {
-        let normalizedPath = url.path.replacingOccurrences(of: "/", with: "\\")
-        return #"Z:\#(normalizedPath)"#
+        "Z:" + url.path.replacingOccurrences(of: "/", with: "\\")
+    }
+
+    private func ratingColor(_ rating: CompatibilityDB.Rating) -> Color {
+        switch rating {
+        case .platinum: return .cyan
+        case .gold:     return .yellow
+        case .silver:   return .gray
+        case .bronze:   return .orange
+        case .broken:   return .red
+        }
     }
 }
 
 private extension UTType {
-    static var exe: UTType {
-        UTType(filenameExtension: "exe") ?? .data
-    }
+    static var exe: UTType { UTType(filenameExtension: "exe") ?? .data }
 }

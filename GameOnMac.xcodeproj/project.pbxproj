@@ -1,0 +1,463 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		01ABD21F6995D95397C458F0 /* GPTKManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EF058007AAE25BF9377CBB4 /* GPTKManager.swift */; };
+		027661215B1FFB31280EB524 /* AddGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 145F676673113F0460ED3135 /* AddGameView.swift */; };
+		0F35D4E292BD1ABADECC4C97 /* GameLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 081446DDB50A2E5C04A06B57 /* GameLibrary.swift */; };
+		18F632FF1D3626BE9DFA5D30 /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 720B08E975074959741065A4 /* LibraryView.swift */; };
+		36F8AB9E3D35313AC7290D54 /* SteamInstallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 303B1661B4694A7C5E8421AA /* SteamInstallView.swift */; };
+		37744626304265771FB92F0D /* SteamScanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F65501B4549F15AA3BB9B1D /* SteamScanView.swift */; };
+		436F33C2B45445386F65A202 /* WineBottleManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CB1178A9C650A8640996EE9 /* WineBottleManager.swift */; };
+		4B7100D0ED4ADB76B2358DB3 /* DXVKInstaller.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27D121EAC1CB954F1F67E543 /* DXVKInstaller.swift */; };
+		54F8CEA4D19BAFDA8920AAF9 /* WineBottle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B0B36AC8CD829ADFDA5A7EB /* WineBottle.swift */; };
+		5CE3859840ABEAA1AF548023 /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44292369B31162FFD24B53DE /* UpdateChecker.swift */; };
+		5E02F3D8EB87DD0B2700F9F2 /* CompatibilityView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA9BFE6BB347B66ED7D3301D /* CompatibilityView.swift */; };
+		6879CF5B2F73A22951648FFD /* ArtworkManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAF3840156C3B6D08F226D86 /* ArtworkManager.swift */; };
+		6CA1AA01A3B8ADC0BD02E5C1 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0B7CA37C13EEBD5636F5C3C /* SettingsView.swift */; };
+		90383A36C65154D1364EEEAE /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D44B39CBF6FAA9C12B043157 /* OnboardingView.swift */; };
+		A58FFE0F4A19CABF2100B22A /* GameCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD2F14BBC9F64D8ACFA384E3 /* GameCardView.swift */; };
+		AAAE1A717BC5901DE4B61E66 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 59BA5FF1A9964008020ABEC2 /* Assets.xcassets */; };
+		ACC8A651C2B528CFEBE56D8C /* BottleDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 768AF8F8E1F1180722E9DC98 /* BottleDetailView.swift */; };
+		B8121B4816B285EBA340F696 /* Game.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FE9471CEC5EBBE0E3DFABE1 /* Game.swift */; };
+		BC47447846178214757151F2 /* GameOnMacApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1821DF0BD381FF7055613659 /* GameOnMacApp.swift */; };
+		C3400188877540FCEAD1BF27 /* GameLogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE4DBAA8E7543AC329D2514A /* GameLogView.swift */; };
+		C96BA95B91FEA190886F6F88 /* GameLogManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D44FBDBC06A56C3CE3F6FC8 /* GameLogManager.swift */; };
+		D90FBB4955D457B42AE35BBC /* LaunchOptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AF900CFEEEAF0C035391D32 /* LaunchOptions.swift */; };
+		DE9F7690DB68950A22E2ED00 /* SteamGameScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = F95DD025A20098864EE574EA /* SteamGameScanner.swift */; };
+		E96D6FFBB03C92A237E7DE58 /* SteamInstaller.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73650CD26CC21A24EE33A5A9 /* SteamInstaller.swift */; };
+		EC5A3CF8F4242EA515EEB995 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F656DADBEEB41C08C3FD300 /* ContentView.swift */; };
+		ECDC3B54D524479088BB76E4 /* BottleListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEF50E6C1E90C54D8A1D2631 /* BottleListView.swift */; };
+		F0D0292C14F1CD11C3BE23D2 /* GameLauncher.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCF6B5D9CB7E7688D0FAB578 /* GameLauncher.swift */; };
+		FB7C6DA28B94E5063CD96B0D /* CompatibilityDB.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E5BFA961682A35E012C3535 /* CompatibilityDB.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		081446DDB50A2E5C04A06B57 /* GameLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameLibrary.swift; sourceTree = "<group>"; };
+		0AF900CFEEEAF0C035391D32 /* LaunchOptions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchOptions.swift; sourceTree = "<group>"; };
+		0CB1178A9C650A8640996EE9 /* WineBottleManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WineBottleManager.swift; sourceTree = "<group>"; };
+		0EF058007AAE25BF9377CBB4 /* GPTKManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GPTKManager.swift; sourceTree = "<group>"; };
+		145F676673113F0460ED3135 /* AddGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddGameView.swift; sourceTree = "<group>"; };
+		1821DF0BD381FF7055613659 /* GameOnMacApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameOnMacApp.swift; sourceTree = "<group>"; };
+		27D121EAC1CB954F1F67E543 /* DXVKInstaller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DXVKInstaller.swift; sourceTree = "<group>"; };
+		2D44FBDBC06A56C3CE3F6FC8 /* GameLogManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameLogManager.swift; sourceTree = "<group>"; };
+		303B1661B4694A7C5E8421AA /* SteamInstallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SteamInstallView.swift; sourceTree = "<group>"; };
+		3B0B36AC8CD829ADFDA5A7EB /* WineBottle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WineBottle.swift; sourceTree = "<group>"; };
+		44292369B31162FFD24B53DE /* UpdateChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateChecker.swift; sourceTree = "<group>"; };
+		4F65501B4549F15AA3BB9B1D /* SteamScanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SteamScanView.swift; sourceTree = "<group>"; };
+		59BA5FF1A9964008020ABEC2 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		720B08E975074959741065A4 /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
+		73650CD26CC21A24EE33A5A9 /* SteamInstaller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SteamInstaller.swift; sourceTree = "<group>"; };
+		768AF8F8E1F1180722E9DC98 /* BottleDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BottleDetailView.swift; sourceTree = "<group>"; };
+		8FE9471CEC5EBBE0E3DFABE1 /* Game.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Game.swift; sourceTree = "<group>"; };
+		9E5BFA961682A35E012C3535 /* CompatibilityDB.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompatibilityDB.swift; sourceTree = "<group>"; };
+		9F656DADBEEB41C08C3FD300 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		A66E4361872FB7C796C3BFC1 /* .gitkeep */ = {isa = PBXFileReference; path = .gitkeep; sourceTree = "<group>"; };
+		AEF50E6C1E90C54D8A1D2631 /* BottleListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BottleListView.swift; sourceTree = "<group>"; };
+		BA9BFE6BB347B66ED7D3301D /* CompatibilityView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompatibilityView.swift; sourceTree = "<group>"; };
+		CD2F14BBC9F64D8ACFA384E3 /* GameCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameCardView.swift; sourceTree = "<group>"; };
+		CE4DBAA8E7543AC329D2514A /* GameLogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameLogView.swift; sourceTree = "<group>"; };
+		D44B39CBF6FAA9C12B043157 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		DCF6B5D9CB7E7688D0FAB578 /* GameLauncher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameLauncher.swift; sourceTree = "<group>"; };
+		F0B7CA37C13EEBD5636F5C3C /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		F212C51751A4F92DEB15C627 /* GameOnMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GameOnMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F95DD025A20098864EE574EA /* SteamGameScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SteamGameScanner.swift; sourceTree = "<group>"; };
+		FAF3840156C3B6D08F226D86 /* ArtworkManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtworkManager.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		0B60541EDDBED2C17CC44C85 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				FAF3840156C3B6D08F226D86 /* ArtworkManager.swift */,
+				9E5BFA961682A35E012C3535 /* CompatibilityDB.swift */,
+				27D121EAC1CB954F1F67E543 /* DXVKInstaller.swift */,
+				DCF6B5D9CB7E7688D0FAB578 /* GameLauncher.swift */,
+				081446DDB50A2E5C04A06B57 /* GameLibrary.swift */,
+				2D44FBDBC06A56C3CE3F6FC8 /* GameLogManager.swift */,
+				0EF058007AAE25BF9377CBB4 /* GPTKManager.swift */,
+				F95DD025A20098864EE574EA /* SteamGameScanner.swift */,
+				73650CD26CC21A24EE33A5A9 /* SteamInstaller.swift */,
+				44292369B31162FFD24B53DE /* UpdateChecker.swift */,
+				0CB1178A9C650A8640996EE9 /* WineBottleManager.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		32CCC1348441C3CC7841184E /* App */ = {
+			isa = PBXGroup;
+			children = (
+				1821DF0BD381FF7055613659 /* GameOnMacApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		747F30EA8B535098678991FC /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F212C51751A4F92DEB15C627 /* GameOnMac.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		7A16885D9B464EBB4AC6206E /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				145F676673113F0460ED3135 /* AddGameView.swift */,
+				768AF8F8E1F1180722E9DC98 /* BottleDetailView.swift */,
+				AEF50E6C1E90C54D8A1D2631 /* BottleListView.swift */,
+				BA9BFE6BB347B66ED7D3301D /* CompatibilityView.swift */,
+				9F656DADBEEB41C08C3FD300 /* ContentView.swift */,
+				CD2F14BBC9F64D8ACFA384E3 /* GameCardView.swift */,
+				CE4DBAA8E7543AC329D2514A /* GameLogView.swift */,
+				720B08E975074959741065A4 /* LibraryView.swift */,
+				D44B39CBF6FAA9C12B043157 /* OnboardingView.swift */,
+				F0B7CA37C13EEBD5636F5C3C /* SettingsView.swift */,
+				303B1661B4694A7C5E8421AA /* SteamInstallView.swift */,
+				4F65501B4549F15AA3BB9B1D /* SteamScanView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		C0E96F4884A0986415682641 = {
+			isa = PBXGroup;
+			children = (
+				E7A8C34AC8EF8B8FEFCBCCAB /* Sources */,
+				747F30EA8B535098678991FC /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		E0D6426A259BDA4EE2F926F3 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				A66E4361872FB7C796C3BFC1 /* .gitkeep */,
+				59BA5FF1A9964008020ABEC2 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		E327C86303387421EFD44EFB /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				8FE9471CEC5EBBE0E3DFABE1 /* Game.swift */,
+				0AF900CFEEEAF0C035391D32 /* LaunchOptions.swift */,
+				3B0B36AC8CD829ADFDA5A7EB /* WineBottle.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		E7A8C34AC8EF8B8FEFCBCCAB /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				F9497D50523A80C963BF35E8 /* GameOnMac */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		F9497D50523A80C963BF35E8 /* GameOnMac */ = {
+			isa = PBXGroup;
+			children = (
+				32CCC1348441C3CC7841184E /* App */,
+				0B60541EDDBED2C17CC44C85 /* Core */,
+				E327C86303387421EFD44EFB /* Models */,
+				E0D6426A259BDA4EE2F926F3 /* Resources */,
+				7A16885D9B464EBB4AC6206E /* Views */,
+			);
+			path = GameOnMac;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		7391E6E469A078EEECF020A6 /* GameOnMac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AE45918628A5B2AF2E9F186B /* Build configuration list for PBXNativeTarget "GameOnMac" */;
+			buildPhases = (
+				2C8898F5D8B85E9BA5F27A29 /* Sources */,
+				E29DE321C872639A4C3F8B5C /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = GameOnMac;
+			packageProductDependencies = (
+			);
+			productName = GameOnMac;
+			productReference = F212C51751A4F92DEB15C627 /* GameOnMac.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F0F47D0F3E7E822CA328AD18 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					7391E6E469A078EEECF020A6 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = CB768D993BDA874971E4FFE5 /* Build configuration list for PBXProject "GameOnMac" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = C0E96F4884A0986415682641;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 747F30EA8B535098678991FC /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				7391E6E469A078EEECF020A6 /* GameOnMac */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		E29DE321C872639A4C3F8B5C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AAAE1A717BC5901DE4B61E66 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2C8898F5D8B85E9BA5F27A29 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				027661215B1FFB31280EB524 /* AddGameView.swift in Sources */,
+				6879CF5B2F73A22951648FFD /* ArtworkManager.swift in Sources */,
+				ACC8A651C2B528CFEBE56D8C /* BottleDetailView.swift in Sources */,
+				ECDC3B54D524479088BB76E4 /* BottleListView.swift in Sources */,
+				FB7C6DA28B94E5063CD96B0D /* CompatibilityDB.swift in Sources */,
+				5E02F3D8EB87DD0B2700F9F2 /* CompatibilityView.swift in Sources */,
+				EC5A3CF8F4242EA515EEB995 /* ContentView.swift in Sources */,
+				4B7100D0ED4ADB76B2358DB3 /* DXVKInstaller.swift in Sources */,
+				01ABD21F6995D95397C458F0 /* GPTKManager.swift in Sources */,
+				B8121B4816B285EBA340F696 /* Game.swift in Sources */,
+				A58FFE0F4A19CABF2100B22A /* GameCardView.swift in Sources */,
+				F0D0292C14F1CD11C3BE23D2 /* GameLauncher.swift in Sources */,
+				0F35D4E292BD1ABADECC4C97 /* GameLibrary.swift in Sources */,
+				C96BA95B91FEA190886F6F88 /* GameLogManager.swift in Sources */,
+				C3400188877540FCEAD1BF27 /* GameLogView.swift in Sources */,
+				BC47447846178214757151F2 /* GameOnMacApp.swift in Sources */,
+				D90FBB4955D457B42AE35BBC /* LaunchOptions.swift in Sources */,
+				18F632FF1D3626BE9DFA5D30 /* LibraryView.swift in Sources */,
+				90383A36C65154D1364EEEAE /* OnboardingView.swift in Sources */,
+				6CA1AA01A3B8ADC0BD02E5C1 /* SettingsView.swift in Sources */,
+				DE9F7690DB68950A22E2ED00 /* SteamGameScanner.swift in Sources */,
+				36F8AB9E3D35313AC7290D54 /* SteamInstallView.swift in Sources */,
+				E96D6FFBB03C92A237E7DE58 /* SteamInstaller.swift in Sources */,
+				37744626304265771FB92F0D /* SteamScanView.swift in Sources */,
+				5CE3859840ABEAA1AF548023 /* UpdateChecker.swift in Sources */,
+				54F8CEA4D19BAFDA8920AAF9 /* WineBottle.swift in Sources */,
+				436F33C2B45445386F65A202 /* WineBottleManager.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		2A611B9F0970BB10E08370CE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				OTHER_LDFLAGS = "-Xlinker -sectcreate -Xlinker __TEXT -Xlinker __info_plist -Xlinker $(SRCROOT)/Sources/GameOnMac/Resources/Info.plist\n";
+				PRODUCT_BUNDLE_IDENTIFIER = com.gameonmac.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = targeted;
+				SWIFT_VERSION = 5.9;
+			};
+			name = Debug;
+		};
+		3EBA88FC255324DE92664CFA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				OTHER_LDFLAGS = "-Xlinker -sectcreate -Xlinker __TEXT -Xlinker __info_plist -Xlinker $(SRCROOT)/Sources/GameOnMac/Resources/Info.plist\n";
+				PRODUCT_BUNDLE_IDENTIFIER = com.gameonmac.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = targeted;
+				SWIFT_VERSION = 5.9;
+			};
+			name = Release;
+		};
+		6265FF451DF9F34BF4996FE5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = GameOnMac.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = Sources/GameOnMac/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		7B48F742C7F3335C7562C8BB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = GameOnMac.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = Sources/GameOnMac/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		AE45918628A5B2AF2E9F186B /* Build configuration list for PBXNativeTarget "GameOnMac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6265FF451DF9F34BF4996FE5 /* Debug */,
+				7B48F742C7F3335C7562C8BB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		CB768D993BDA874971E4FFE5 /* Build configuration list for PBXProject "GameOnMac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2A611B9F0970BB10E08370CE /* Debug */,
+				3EBA88FC255324DE92664CFA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = F0F47D0F3E7E822CA328AD18 /* Project object */;
+}
