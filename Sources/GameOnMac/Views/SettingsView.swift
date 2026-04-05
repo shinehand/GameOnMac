@@ -3,6 +3,7 @@ import SwiftUI
 struct SettingsView: View {
     @Environment(GPTKManager.self) private var gptkManager
     @Environment(WineBottleManager.self) private var wineBottleManager
+    @Environment(UpdateChecker.self) private var updateChecker
 
     @AppStorage("defaultBottlesPath") private var defaultBottlesPath: String =
         (FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
@@ -90,11 +91,64 @@ struct SettingsView: View {
                 }
             }
 
+            // 업데이트
+            Section("Updates") {
+                HStack {
+                    switch updateChecker.state {
+                    case .idle, .upToDate:
+                        Label("Up to date", systemImage: "checkmark.circle.fill")
+                            .foregroundStyle(.green)
+                    case .checking:
+                        HStack(spacing: 6) {
+                            ProgressView().controlSize(.small)
+                            Text("Checking…")
+                        }
+                    case .updateAvailable(let release):
+                        VStack(alignment: .leading, spacing: 4) {
+                            Label("Update available: \(release.tagName)", systemImage: "arrow.down.circle.fill")
+                                .foregroundStyle(.blue)
+                            Text(release.name)
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                    case .failed:
+                        Label("Check failed", systemImage: "xmark.circle")
+                            .foregroundStyle(.secondary)
+                    }
+
+                    Spacer()
+
+                    if case .updateAvailable(let release) = updateChecker.state {
+                        Button("Download") {
+                            updateChecker.openReleasePage(release)
+                        }
+                        .buttonStyle(.borderedProminent)
+                    } else {
+                        Button("Check Now") {
+                            Task { await updateChecker.checkForUpdates() }
+                        }
+                        .buttonStyle(.bordered)
+                        .disabled({
+                            if case .checking = updateChecker.state { return true }
+                            return false
+                        }())
+                    }
+                }
+
+                if let checked = updateChecker.lastChecked {
+                    Text("Last checked: \(checked.formatted(.relative(presentation: .named)))")
+                        .font(.caption)
+                        .foregroundStyle(.tertiary)
+                }
+            }
+
             // 정보
             Section("About") {
                 LabeledContent("Version", value: "0.1.0")
                 LabeledContent("Wine", value: "7.7 (GPTK 1.1)")
                 LabeledContent("D3DMetal", value: gptkManager.isInstalled ? "Available" : "Unavailable")
+                LabeledContent("DXVK", value: "1.10.3 (macOS async build)")
+                LabeledContent("winetricks", value: "20260125")
             }
         }
         .formStyle(.grouped)

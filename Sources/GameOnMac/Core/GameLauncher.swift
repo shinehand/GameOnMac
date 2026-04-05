@@ -6,35 +6,27 @@ import Observation
 final class GameLauncher {
     var runningGames: [UUID: Process] = [:]
 
-    func launch(game: Game, bottle: WineBottle, gptkPath: String) async throws {
-        if isRunning(game: game) {
-            return
-        }
+    func launch(
+        game: Game,
+        bottle: WineBottle,
+        gptkPath: String,
+        logManager: GameLogManager? = nil
+    ) async throws {
+        if isRunning(game: game) { return }
 
         let wineBinaryURL = URL(fileURLWithPath: gptkPath).appendingPathComponent("bin/wine64")
-        let executableURL: URL
-
-        if FileManager.default.fileExists(atPath: wineBinaryURL.path) {
-            executableURL = wineBinaryURL
-        } else {
-            executableURL = URL(fileURLWithPath: "/usr/bin/env")
-        }
+        let executableURL = FileManager.default.fileExists(atPath: wineBinaryURL.path)
+            ? wineBinaryURL
+            : URL(fileURLWithPath: "/usr/local/bin/wine64")
 
         let process = Process()
         process.executableURL = executableURL
         process.currentDirectoryURL = bottle.path
+        process.arguments = [game.executablePath]
 
-        if executableURL.path == "/usr/bin/env" {
-            process.arguments = ["wine64", game.executablePath]
-        } else {
-            process.arguments = [game.executablePath]
-        }
-
-        // D3DMetal.framework 경로 (GPTK 번들 내부)
+        // D3DMetal 경로
         let externalLibPath = URL(fileURLWithPath: gptkPath)
             .appendingPathComponent("lib/external").path
-
-        // DYLD_LIBRARY_PATH에 D3DMetal 경로 추가
         var dyldPaths = [externalLibPath]
         if let existing = ProcessInfo.processInfo.environment["DYLD_LIBRARY_PATH"] {
             dyldPaths.append(existing)
@@ -49,11 +41,20 @@ final class GameLauncher {
             "ROSETTA_ADVERTISE_AVX": game.launchOptions.enableAVX ? "1" : "0",
             "D3DM_ENABLE_METALFX": game.launchOptions.enableMetalFX ? "1" : "0",
             "DYLD_LIBRARY_PATH": dyldPaths.joined(separator: ":"),
-            "DYLD_FALLBACK_LIBRARY_PATH": externalLibPath
+            "DYLD_FALLBACK_LIBRARY_PATH": externalLibPath,
+            "WINEDEBUG": "err+all,warn+all"  // 에러/경고만 캡처
         ]) { _, new in new }
+
+        // 로그 캡처를 위한 파이프 연결
+        let stderrPipe = Pipe()
+        process.standardError = stderrPipe
+        process.standardOutput = Pipe()  // stdout도 캡처 (버림)
 
         try process.run()
         runningGames[game.id] = process
+
+        // 로그 매니저에 캡처 시작
+        logManager?.startCapturing(for: game, process: process)
 
         let gameID = game.id
         Task { @MainActor in
@@ -70,14 +71,8 @@ final class GameLauncher {
     }
 
     func stop(game: Game) {
-        guard let process = runningGames[game.id] else {
-            return
-        }
-
-        if process.isRunning {
-            process.terminate()
-        }
-
+        guard let process = runningGames[game.id] else { return }
+        if process.isRunning { process.terminate() }
         runningGames.removeValue(forKey: game.id)
     }
 
