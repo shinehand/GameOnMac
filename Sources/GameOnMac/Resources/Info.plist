@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleName</key>
+    <string>GameOnMac</string>
+    <key>CFBundleDisplayName</key>
+    <string>GameOnMac</string>
+    <key>CFBundleIdentifier</key>
+    <string>com.gameonmac.app</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>CFBundleShortVersionString</key>
+    <string>0.1.0</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleSignature</key>
+    <string>????</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>14.0</string>
+    <key>NSPrincipalClass</key>
+    <string>NSApplication</string>
+    <key>NSHighResolutionCapable</key>
+    <true/>
+    <key>NSSupportsAutomaticGraphicsSwitching</key>
+    <true/>
+    <key>NSHumanReadableCopyright</key>
+    <string>Copyright © 2025 GameOnMac. All rights reserved.</string>
+    <!-- 네트워크 접근 (Steam 다운로드) -->
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <key>NSAllowsArbitraryLoads</key>
+        <true/>
+    </dict>
+    <!-- 파일 접근 설명 -->
+    <key>NSDocumentsFolderUsageDescription</key>
+    <string>GameOnMac needs access to manage Wine bottles and game files.</string>
+    <key>NSDesktopFolderUsageDescription</key>
+    <string>GameOnMac needs access to manage Wine bottles and game files.</string>
+    <key>NSDownloadsFolderUsageDescription</key>
+    <string>GameOnMac needs access to download Steam and game installers.</string>
+    <!-- 앱이 백그라운드에서 실행되는 게임 프로세스를 관리 -->
+    <key>LSBackgroundOnly</key>
+    <false/>
+    <key>NSRequiresAquaSystemAppearance</key>
+    <false/>
+</dict>
+</plist>
