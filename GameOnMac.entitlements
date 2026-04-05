@@ -2,23 +2,16 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-    <!-- 샌드박스 비활성화: Wine/GPTK 실행을 위해 필수 -->
     <key>com.apple.security.app-sandbox</key>
     <false/>
-
-    <!-- 네트워크: Steam 다운로드, 게임 업데이트 -->
     <key>com.apple.security.network.client</key>
     <true/>
     <key>com.apple.security.network.server</key>
     <true/>
-
-    <!-- 파일 시스템: Wine prefix, 게임 설치 경로 -->
     <key>com.apple.security.files.user-selected.read-write</key>
     <true/>
     <key>com.apple.security.files.downloads.read-write</key>
     <true/>
-
-    <!-- Hardened Runtime: Wine의 JIT 코드 실행 허용 -->
     <key>com.apple.security.cs.allow-jit</key>
     <true/>
     <key>com.apple.security.cs.allow-unsigned-executable-memory</key>

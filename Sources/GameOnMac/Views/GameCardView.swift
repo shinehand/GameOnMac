@@ -15,6 +15,8 @@ struct GameCardView: View {
     @State private var isHovered = false
     @State private var pulseAnimation = false
     @State private var showingLog = false
+    @State private var preflightIssues: [GamePreflightCheck.Issue] = []
+    @State private var showingPreflight = false
 
     private var isRunning: Bool { gameLauncher.isRunning(game: game) }
     private var artwork: NSImage? { artworkManager.image(for: game) }
@@ -127,6 +129,12 @@ struct GameCardView: View {
         } message: {
             Text(errorMessage ?? "Unknown error")
         }
+        .sheet(isPresented: $showingPreflight) {
+            PreflightView(
+                issues: preflightIssues,
+                gameName: game.name
+            ) { performLaunch() }
+        }
         .sheet(isPresented: $showingLog) {
             NavigationStack {
                 GameLogView(game: game)
@@ -210,6 +218,20 @@ struct GameCardView: View {
     private func toggleLaunch() {
         if isRunning { gameLauncher.stop(game: game); return }
 
+        let bottle = wineBottleManager.bottles.first(where: { $0.id == game.bottleID })
+        let issues = GamePreflightCheck.run(
+            game: game, bottle: bottle, gptkPath: gptkManager.gptkPath
+        )
+
+        if issues.isEmpty {
+            performLaunch()
+        } else {
+            preflightIssues = issues
+            showingPreflight = true
+        }
+    }
+
+    private func performLaunch() {
         guard let bottle = wineBottleManager.bottles.first(where: { $0.id == game.bottleID }) else {
             errorMessage = "Bottle not found."; return
         }

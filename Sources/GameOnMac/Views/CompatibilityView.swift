@@ -1,11 +1,12 @@
 import SwiftUI
 
 struct CompatibilityView: View {
+    @Environment(RemoteCompatibilitySync.self) private var compatSync
     @State private var searchText = ""
     @State private var selectedRating: CompatibilityDB.Rating? = nil
 
     private var filtered: [CompatibilityDB.Entry] {
-        CompatibilityDB.search(query: searchText).filter {
+        compatSync.search(query: searchText).filter {
             selectedRating == nil || $0.rating == selectedRating
         }
     }
@@ -43,8 +44,22 @@ struct CompatibilityView: View {
                 .listStyle(.plain)
             }
         }
-        .navigationTitle("Compatibility DB")
+        .navigationTitle("Compatibility DB (\(filtered.count))")
         .searchable(text: $searchText, prompt: "Search games…")
+        .toolbar {
+            ToolbarItem {
+                if case .syncing = compatSync.state {
+                    ProgressView().controlSize(.small)
+                } else {
+                    Button {
+                        Task { await compatSync.sync() }
+                    } label: {
+                        Label("Sync", systemImage: "arrow.clockwise")
+                    }
+                    .help("Sync compatibility database")
+                }
+            }
+        }
     }
 }
 

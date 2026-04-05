@@ -41,8 +41,8 @@ targets:
         CODE_SIGN_ENTITLEMENTS: GameOnMac.entitlements
         ENABLE_HARDENED_RUNTIME: YES
         LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/../Frameworks"
-    entitlements:
-      path: GameOnMac.entitlements
+    # entitlements는 수동 관리 (xcodegen이 덮어쓰지 않도록 path만 지정)
+    # xcodegen generate 후에는 GameOnMac.entitlements를 수동으로 편집
     scheme:
       testTargets: []
       gatherCoverageData: false
