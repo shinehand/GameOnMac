@@ -70,7 +70,7 @@ final class GameLogManager {
                 }
             }
             let id = gameID
-            await MainActor.run { [self] in
+            _ = await MainActor.run { [self] in
                 self.activeGameIDs.remove(id)
             }
         }
