@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:www.applegamingwiki.com)",
+      "WebFetch(domain:gist.github.com)",
+      "Bash(xcode-select -p)",
+      "Bash(swift --version)",
+      "Bash(brew --version)",
+      "Bash(brew list:*)",
+      "Bash(brew info:*)",
+      "Read(//usr/local/opt/game-porting-toolkit/**)",
+      "Read(//opt/homebrew/Library/Taps/apple/**)",
+      "Bash(git init:*)",
+      "Bash(git commit:*)",
+      "Bash(node:*)",
+      "Bash(swift build:*)",
+      "Bash(sysctl -n machdep.cpu.brand_string)",
+      "Bash(brew --prefix)",
+      "Bash(/usr/local/bin/brew --version)",
+      "Read(//usr/local/Homebrew/bin/**)",
+      "Bash(arch:*)"
+    ]
+  }
+}

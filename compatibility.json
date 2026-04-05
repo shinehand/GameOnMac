@@ -1,0 +1,152 @@
+[
+  {
+    "name": "Elden Ring",
+    "steamAppID": "1245620",
+    "rating": "Platinum",
+    "recommendedOptions": {
+      "showMetalHUD": false,
+      "enableDXR": false,
+      "enableAVX": true,
+      "enableMetalFX": false,
+      "disableESync": false
+    },
+    "notes": "DX12로 완벽 동작. 60fps 안정적. AVX 활성화 권장.",
+    "testedOn": "M1",
+    "gptkVersion": "1.1"
+  },
+  {
+    "name": "The Witcher 3",
+    "steamAppID": "292030",
+    "rating": "Platinum",
+    "recommendedOptions": {
+      "showMetalHUD": false,
+      "enableDXR": false,
+      "enableAVX": false,
+      "enableMetalFX": false,
+      "disableESync": false
+    },
+    "notes": "DX11 모드. 높은 설정에서도 원활.",
+    "testedOn": "M1",
+    "gptkVersion": "1.1"
+  },
+  {
+    "name": "Hollow Knight",
+    "steamAppID": "367520",
+    "rating": "Platinum",
+    "recommendedOptions": {
+      "showMetalHUD": false,
+      "enableDXR": false,
+      "enableAVX": false,
+      "enableMetalFX": false,
+      "disableESync": false
+    },
+    "notes": "완벽 동작. 특별한 설정 불필요.",
+    "testedOn": "M1",
+    "gptkVersion": "1.1"
+  },
+  {
+    "name": "Hades",
+    "steamAppID": "1145360",
+    "rating": "Platinum",
+    "recommendedOptions": {
+      "showMetalHUD": false,
+      "enableDXR": false,
+      "enableAVX": false,
+      "enableMetalFX": false,
+      "disableESync": false
+    },
+    "notes": "완벽 동작.",
+    "testedOn": "M1",
+    "gptkVersion": "1.1"
+  },
+  {
+    "name": "Cyberpunk 2077",
+    "steamAppID": "1091500",
+    "rating": "Gold",
+    "recommendedOptions": {
+      "showMetalHUD": false,
+      "enableDXR": false,
+      "enableAVX": true,
+      "enableMetalFX": true,
+      "disableESync": false
+    },
+    "notes": "DX12 모드. 낮은~중간 설정 권장. Ray Tracing 비활성화.",
+    "testedOn": "M2",
+    "gptkVersion": "1.1"
+  },
+  {
+    "name": "Death Stranding",
+    "steamAppID": "1190460",
+    "rating": "Gold",
+    "recommendedOptions": {
+      "showMetalHUD": false,
+      "enableDXR": false,
+      "enableAVX": true,
+      "enableMetalFX": true,
+      "disableESync": false
+    },
+    "notes": "DX12. 중간 설정 권장.",
+    "testedOn": "M2",
+    "gptkVersion": "1.1"
+  },
+  {
+    "name": "Fallout 4",
+    "steamAppID": "377160",
+    "rating": "Gold",
+    "recommendedOptions": {
+      "showMetalHUD": false,
+      "enableDXR": false,
+      "enableAVX": false,
+      "enableMetalFX": false,
+      "disableESync": false
+    },
+    "notes": "DX11. 모드 호환성 양호.",
+    "testedOn": "M1",
+    "gptkVersion": "1.1"
+  },
+  {
+    "name": "Grand Theft Auto V",
+    "steamAppID": "271590",
+    "rating": "Gold",
+    "recommendedOptions": {
+      "showMetalHUD": false,
+      "enableDXR": false,
+      "enableAVX": false,
+      "enableMetalFX": false,
+      "disableESync": true
+    },
+    "notes": "DX11 모드. ESync 비활성화 권장. 온라인 불가.",
+    "testedOn": "M1",
+    "gptkVersion": "1.1"
+  },
+  {
+    "name": "Red Dead Redemption 2",
+    "steamAppID": "1174180",
+    "rating": "Silver",
+    "recommendedOptions": {
+      "showMetalHUD": false,
+      "enableDXR": false,
+      "enableAVX": true,
+      "enableMetalFX": true,
+      "disableESync": false
+    },
+    "notes": "Vulkan 모드 권장. 셰이더 컴파일 대기 필요. 낮은 설정.",
+    "testedOn": "M2",
+    "gptkVersion": "1.1"
+  },
+  {
+    "name": "Starfield",
+    "steamAppID": "1716740",
+    "rating": "Bronze",
+    "recommendedOptions": {
+      "showMetalHUD": false,
+      "enableDXR": false,
+      "enableAVX": true,
+      "enableMetalFX": true,
+      "disableESync": false
+    },
+    "notes": "매우 낮은 설정만 가능. 잦은 크래시.",
+    "testedOn": "M2",
+    "gptkVersion": "1.1"
+  }
+]

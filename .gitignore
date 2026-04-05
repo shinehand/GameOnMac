@@ -1,0 +1,39 @@
+# Build artifacts
+.build/
+*.xcuserstate
+*.xcscheme
+xcuserdata/
+DerivedData/
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+Icon?
+
+# Xcode
+*.xcworkspace/xcuserdata/
+*.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist
+
+# SPM
+.swiftpm/
+Package.resolved
+
+# Generated
+*.dmg
+*.app
+
+# Env / secrets
+.env
+*.p12
+*.mobileprovision
+
+# Logs / temp
+*.log
+*.tmp

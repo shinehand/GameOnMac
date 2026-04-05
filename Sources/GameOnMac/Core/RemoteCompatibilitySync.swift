@@ -12,9 +12,8 @@ final class RemoteCompatibilitySync {
     var state: State = .idle
     var entries: [CompatibilityDB.Entry] = CompatibilityDB.entries
 
-    // 추후 실제 GitHub raw URL로 교체
     private static let remoteURL =
-        "https://raw.githubusercontent.com/GameOnMac/GameOnMac/main/compatibility.json"
+        "https://raw.githubusercontent.com/shinehand/GameOnMac/main/compatibility.json"
     private static let cacheFile: URL = {
         FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
             .appendingPathComponent("GameOnMac/compatibility_cache.json")
