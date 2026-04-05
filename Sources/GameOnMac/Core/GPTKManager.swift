@@ -14,6 +14,18 @@ final class GPTKManager {
         "/opt/homebrew/opt/game-porting-toolkit"
     ]
 
+    init() {
+        // 앱 시작 시 동기적으로 알려진 경로만 빠르게 확인 (OnboardingView 불필요한 flash 방지)
+        for path in Self.knownGPTKPaths {
+            let wineBin = URL(fileURLWithPath: path).appendingPathComponent("bin/wine64").path
+            if FileManager.default.fileExists(atPath: wineBin) {
+                isInstalled = true
+                gptkPath = path
+                return
+            }
+        }
+    }
+
     func checkInstallation() async {
         // 1. 알려진 경로 직접 확인 (cask 설치)
         for path in Self.knownGPTKPaths {

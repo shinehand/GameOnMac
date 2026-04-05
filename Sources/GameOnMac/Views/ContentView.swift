@@ -2,42 +2,34 @@ import SwiftUI
 
 struct ContentView: View {
     @Environment(GPTKManager.self) private var gptkManager
-    @State private var selection: SidebarItem? = .library
+    @State private var selection: SidebarItem = .library
     @State private var showingSteamInstall = false
+    @State private var dismissedOnboarding = false
 
     var body: some View {
         NavigationSplitView {
-            List(SidebarItem.allCases, selection: $selection) { item in
-                Label(item.title, systemImage: item.systemImage)
-                    .tag(Optional(item))
-            }
-            .navigationTitle("GameOnMac")
-            .safeAreaInset(edge: .bottom) {
-                HStack(spacing: 6) {
-                    Circle()
-                        .fill(gptkManager.isInstalled ? Color.green : Color.red)
-                        .frame(width: 7, height: 7)
-                    Text(gptkManager.isInstalled ? "GPTK Ready" : "GPTK Missing")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                    Spacer()
+            SidebarView(selection: $selection)
+                .safeAreaInset(edge: .bottom) {
+                    HStack(spacing: 6) {
+                        Circle()
+                            .fill(gptkManager.isInstalled ? Color.green : Color.red)
+                            .frame(width: 7, height: 7)
+                        Text(gptkManager.isInstalled ? "GPTK Ready" : "GPTK Missing")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                        Spacer()
+                    }
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 10)
                 }
-                .padding(.horizontal, 16)
-                .padding(.vertical, 10)
-            }
         } detail: {
-            Group {
-                switch selection ?? .library {
-                case .library:       LibraryView()
-                case .bottles:       BottleListView()
-                case .compatibility: CompatibilityView()
-                case .settings:      SettingsView()
-                }
+            NavigationStack {
+                detailView
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .toolbar {
-            ToolbarItem(placement: .automatic) {
+            ToolbarItem(placement: .primaryAction) {
                 Button {
                     showingSteamInstall = true
                 } label: {
@@ -50,8 +42,8 @@ struct ContentView: View {
             await gptkManager.checkInstallation()
         }
         .sheet(isPresented: Binding(
-            get: { !gptkManager.isInstalled },
-            set: { _ in }
+            get: { !gptkManager.isInstalled && !dismissedOnboarding },
+            set: { isPresented in if !isPresented { dismissedOnboarding = true } }
         )) {
             OnboardingView()
                 .frame(minWidth: 620, minHeight: 560)
@@ -60,7 +52,51 @@ struct ContentView: View {
             SteamInstallView()
         }
     }
+
+    @ViewBuilder
+    private var detailView: some View {
+        switch selection {
+        case .library:       LibraryView()
+        case .bottles:       BottleListView()
+        case .compatibility: CompatibilityView()
+        case .settings:      SettingsView()
+        }
+    }
 }
+
+// MARK: - Sidebar
+
+private struct SidebarView: View {
+    @Binding var selection: SidebarItem
+
+    var body: some View {
+        List {
+            ForEach(SidebarItem.allCases) { item in
+                SidebarRow(item: item, isSelected: selection == item)
+                    .contentShape(Rectangle())
+                    .onTapGesture {
+                        print("[Sidebar] tapped: \(item.title)")
+                        selection = item
+                    }
+            }
+        }
+        .listStyle(.sidebar)
+        .navigationTitle("GameOnMac")
+    }
+}
+
+private struct SidebarRow: View {
+    let item: SidebarItem
+    let isSelected: Bool
+
+    var body: some View {
+        Label(item.title, systemImage: item.systemImage)
+            .foregroundStyle(isSelected ? Color.accentColor : Color.primary)
+            .fontWeight(isSelected ? .semibold : .regular)
+    }
+}
+
+// MARK: - Sidebar Items
 
 private enum SidebarItem: String, CaseIterable, Hashable, Identifiable {
     case library
