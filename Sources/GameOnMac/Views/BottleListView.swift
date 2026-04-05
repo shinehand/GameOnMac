@@ -8,29 +8,14 @@ struct BottleListView: View {
     var body: some View {
         List {
             ForEach(wineBottleManager.bottles) { bottle in
-                VStack(alignment: .leading, spacing: 6) {
-                    HStack {
-                        Text(bottle.name)
-                            .font(.headline)
-                        Spacer()
-                        Text(bottle.architecture.uppercased())
-                            .font(.caption.weight(.semibold))
-                            .foregroundStyle(.secondary)
-                    }
-
-                    Text(bottle.path.path)
-                        .font(.caption.monospaced())
-                        .foregroundStyle(.secondary)
-                        .lineLimit(2)
-
-                    Text("Windows version: \(bottle.windowsVersion)")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+                NavigationLink(destination: BottleDetailView(bottle: bottle)) {
+                    BottleRow(bottle: bottle)
                 }
-                .padding(.vertical, 4)
                 .contextMenu {
-                    Button("Delete", role: .destructive) {
+                    Button(role: .destructive) {
                         wineBottleManager.deleteBottle(bottle)
+                    } label: {
+                        Label("Delete", systemImage: "trash")
                     }
                 }
             }
@@ -65,6 +50,43 @@ struct BottleListView: View {
         for index in offsets {
             wineBottleManager.deleteBottle(wineBottleManager.bottles[index])
         }
+    }
+}
+
+private struct BottleRow: View {
+    let bottle: WineBottle
+
+    private var steamInstalled: Bool {
+        FileManager.default.fileExists(
+            atPath: bottle.path.appendingPathComponent(
+                "drive_c/Program Files (x86)/Steam/Steam.exe").path
+        )
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 5) {
+            HStack {
+                Text(bottle.name).font(.headline)
+                Spacer()
+                if steamInstalled {
+                    Image(systemName: "s.circle.fill")
+                        .foregroundStyle(.blue)
+                        .help("Steam installed")
+                }
+                Text(bottle.architecture.uppercased())
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                    .padding(.horizontal, 6).padding(.vertical, 2)
+                    .background(Color.secondary.opacity(0.15))
+                    .clipShape(Capsule())
+            }
+            Text(bottle.path.path)
+                .font(.caption.monospaced())
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+                .truncationMode(.middle)
+        }
+        .padding(.vertical, 4)
     }
 }
 

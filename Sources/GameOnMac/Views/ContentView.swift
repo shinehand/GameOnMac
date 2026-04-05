@@ -13,7 +13,6 @@ struct ContentView: View {
             }
             .navigationTitle("GameOnMac")
             .safeAreaInset(edge: .bottom) {
-                // GPTK 상태 표시
                 HStack(spacing: 6) {
                     Circle()
                         .fill(gptkManager.isInstalled ? Color.green : Color.red)
@@ -29,12 +28,10 @@ struct ContentView: View {
         } detail: {
             Group {
                 switch selection ?? .library {
-                case .library:
-                    LibraryView()
-                case .bottles:
-                    BottleListView()
-                case .settings:
-                    SettingsView()
+                case .library:       LibraryView()
+                case .bottles:       BottleListView()
+                case .compatibility: CompatibilityView()
+                case .settings:      SettingsView()
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -68,23 +65,26 @@ struct ContentView: View {
 private enum SidebarItem: String, CaseIterable, Hashable, Identifiable {
     case library
     case bottles
+    case compatibility
     case settings
 
     var id: String { rawValue }
 
     var title: String {
         switch self {
-        case .library:  return "Library"
-        case .bottles:  return "Bottles"
-        case .settings: return "Settings"
+        case .library:       return "Library"
+        case .bottles:       return "Bottles"
+        case .compatibility: return "Compatibility"
+        case .settings:      return "Settings"
         }
     }
 
     var systemImage: String {
         switch self {
-        case .library:  return "gamecontroller"
-        case .bottles:  return "shippingbox"
-        case .settings: return "gear"
+        case .library:       return "gamecontroller"
+        case .bottles:       return "shippingbox"
+        case .compatibility: return "checklist"
+        case .settings:      return "gear"
         }
     }
 }
