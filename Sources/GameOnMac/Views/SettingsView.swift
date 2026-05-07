@@ -47,6 +47,34 @@ struct SettingsView: View {
                 }
             }
 
+            Section("Runtime Helpers") {
+                let ntlmAuthPath = RuntimePaths.resolvedNTLMAuthPath()
+
+                HStack {
+                    Label(
+                        ntlmAuthPath == nil ? "NTLM helper missing" : "NTLM helper ready",
+                        systemImage: ntlmAuthPath == nil
+                            ? "exclamationmark.triangle.fill" : "checkmark.circle.fill"
+                    )
+                    .foregroundStyle(ntlmAuthPath == nil ? .orange : .green)
+
+                    Spacer()
+
+                    if let ntlmAuthPath {
+                        Text(ntlmAuthPath)
+                            .font(.caption.monospaced())
+                            .foregroundStyle(.secondary)
+                            .textSelection(.enabled)
+                    }
+                }
+
+                if ntlmAuthPath == nil {
+                    Text("Steam and Battle.net logins can fail when `ntlm_auth` is unavailable. Install the Samba/Winbind helper on macOS, for example with `brew install samba`, so Wine can provide NTLM authentication.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
+
             // 기본 경로
             Section("Default Bottle Location") {
                 HStack {

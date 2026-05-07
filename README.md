@@ -51,8 +51,7 @@ arch -x86_64 /usr/local/bin/brew install --cask gcenx/wine/game-porting-toolkit
 ```bash
 git clone https://github.com/shinehand/GameOnMac.git
 cd GameOnMac
-swift build
-open .build/debug/GameOnMac
+bash scripts/run_debug_app.sh
 ```
 
 또는 Xcode에서:
@@ -60,10 +59,18 @@ open .build/debug/GameOnMac
 xed GameOnMac.xcodeproj
 ```
 
+`swift build`는 컴파일 확인용으로는 유효하지만, SwiftUI macOS 앱을 정상적인 `.app` 번들 형태로 실행하지는 못합니다. 로컬 실행은 `bash scripts/run_debug_app.sh` 또는 Xcode 실행을 권장합니다.
+
 ### 3. 환경 검증
 
 ```bash
 bash scripts/verify_gptk.sh
+```
+
+Battle.net 설치 경로까지 실제로 점검하려면:
+
+```bash
+bash scripts/verify_battlenet_installer.sh
 ```
 
 ---
@@ -71,8 +78,8 @@ bash scripts/verify_gptk.sh
 ## 사용법
 
 1. **Bottle 생성** — Bottles 탭 → + → 이름 입력 → Create
-2. **Steam 설치** — 툴바 "Install Steam" → Bottle 선택 → Install
-3. **게임 추가** — Library → Add Game 또는 Import from Steam
+2. **런처 설치** — 툴바 "Install Battle.net" 또는 "Install Steam" → Bottle 선택 → Install
+3. **게임 추가** — Library → Add Game, Import from Steam, 또는 Bottle 상세에서 감지된 게임 추가
 4. **게임 실행** — 게임 카드의 Play 버튼
 
 ---

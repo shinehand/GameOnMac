@@ -6,6 +6,13 @@ struct SteamInstallView: View {
 
     @State private var installer = SteamInstaller()
     @State private var selectedBottleID: UUID?
+    @State private var isRepairingBottle = false
+    @State private var repairMessage: String?
+
+    private var selectedBottle: WineBottle? {
+        guard let selectedBottleID else { return nil }
+        return wineBottleManager.bottles.first(where: { $0.id == selectedBottleID })
+    }
 
     var body: some View {
         VStack(spacing: 24) {
@@ -53,12 +60,50 @@ struct SteamInstallView: View {
                     }
                     .pickerStyle(.menu)
 
-                    if let id = selectedBottleID,
-                       let bottle = wineBottleManager.bottles.first(where: { $0.id == id }),
-                       steamAlreadyInstalled(bottle) {
+                    if let bottle = selectedBottle, steamAlreadyInstalled(bottle) {
                         Label("Steam is already installed in this bottle.", systemImage: "checkmark.circle")
                             .font(.caption)
                             .foregroundStyle(.green)
+                    } else if let bottle = selectedBottle,
+                              let issue = installer.installationIssue(in: bottle) {
+                        VStack(alignment: .leading, spacing: 10) {
+                            Label(issue, systemImage: "exclamationmark.triangle.fill")
+                                .font(.caption)
+                                .foregroundStyle(.orange)
+
+                            Button(action: {
+                                Task {
+                                    await repair(bottle)
+                                }
+                            }) {
+                                if isRepairingBottle {
+                                    HStack(spacing: 6) {
+                                        ProgressView().controlSize(.small)
+                                        Text("Repairing…")
+                                    }
+                                } else {
+                                    Label("Repair Bottle", systemImage: "wrench.and.screwdriver.fill")
+                                }
+                            }
+                            .buttonStyle(.borderedProminent)
+                            .disabled(isRepairingBottle)
+
+                            if let repairMessage {
+                                Label(repairMessage, systemImage: "checkmark.circle.fill")
+                                    .font(.caption)
+                                    .foregroundStyle(.green)
+                            }
+                        }
+                    } else if let repairMessage {
+                        Label(repairMessage, systemImage: "checkmark.circle.fill")
+                            .font(.caption)
+                            .foregroundStyle(.green)
+                    }
+
+                    if let runtimeMessage = SteamSupport.runtimeRequirementMessage() {
+                        Label(runtimeMessage, systemImage: "exclamationmark.triangle.fill")
+                            .font(.caption)
+                            .foregroundStyle(.orange)
                     }
                 }
             }
@@ -83,10 +128,27 @@ struct SteamInstallView: View {
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }
+            case .configuring(let message):
+                VStack(spacing: 8) {
+                    ProgressView()
+                    Text(message)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                    Text("GameOnMac is rolling Steam back to a known-compatible client build and pinning updates before first launch.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                }
             case .done:
-                Label("Steam installed successfully!", systemImage: "checkmark.circle.fill")
-                    .foregroundStyle(.green)
-                    .font(.subheadline.weight(.semibold))
+                VStack(spacing: 8) {
+                    Label("Steam installed successfully!", systemImage: "checkmark.circle.fill")
+                        .foregroundStyle(.green)
+                        .font(.subheadline.weight(.semibold))
+                    Text("Steam will launch in compatibility mode to reduce `steamwebhelper` crashes. The first window can still take a little while to appear.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                }
             case .failed(let msg):
                 Label(msg, systemImage: "xmark.circle.fill")
                     .foregroundStyle(.red)
@@ -108,11 +170,9 @@ struct SteamInstallView: View {
                         .buttonStyle(.borderedProminent)
                         .keyboardShortcut(.defaultAction)
                 } else {
-                    Button("Install") {
+                    Button(installButtonTitle) {
                         Task {
-                            guard let id = selectedBottleID,
-                                  let bottle = wineBottleManager.bottles.first(where: { $0.id == id })
-                            else { return }
+                            guard let bottle = selectedBottle else { return }
                             await installer.install(into: bottle)
                         }
                     }
@@ -124,17 +184,53 @@ struct SteamInstallView: View {
         }
         .padding(28)
         .frame(minWidth: 480, minHeight: 320)
+        .onChange(of: selectedBottleID) {
+            installer.reset()
+            repairMessage = nil
+        }
     }
 
     private var canInstall: Bool {
-        guard let id = selectedBottleID,
-              let bottle = wineBottleManager.bottles.first(where: { $0.id == id })
+        guard let bottle = selectedBottle
         else { return false }
-        guard case .idle = installer.state else { return false }
+        guard !isRepairingBottle else { return false }
+        switch installer.state {
+        case .downloading, .installing, .configuring, .done:
+            return false
+        case .idle, .failed:
+            break
+        }
+        guard installer.installationIssue(in: bottle) == nil else { return false }
         return !steamAlreadyInstalled(bottle)
+    }
+
+    private var installButtonTitle: String {
+        switch installer.state {
+        case .failed:
+            return "Retry Install"
+        default:
+            return "Install"
+        }
     }
 
     private func steamAlreadyInstalled(_ bottle: WineBottle) -> Bool {
         installer.isSteamInstalled(in: bottle)
+    }
+
+    private func repair(_ bottle: WineBottle) async {
+        isRepairingBottle = true
+        repairMessage = nil
+        installer.reset()
+
+        let result = await wineBottleManager.repairBottle(bottle)
+        isRepairingBottle = false
+
+        guard let result else { return }
+
+        if let backupPath = result.backupPath {
+            repairMessage = "Bottle repaired. Previous contents were moved to \(backupPath.lastPathComponent)."
+        } else {
+            repairMessage = "Bottle repaired successfully."
+        }
     }
 }

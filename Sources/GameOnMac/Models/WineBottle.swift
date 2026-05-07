@@ -1,6 +1,6 @@
 import Foundation
 
-struct WineBottle: Identifiable, Codable {
+struct WineBottle: Identifiable, Codable, Hashable {
     var id: UUID = UUID()
     var name: String
     var path: URL

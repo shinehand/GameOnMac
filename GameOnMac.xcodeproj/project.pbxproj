@@ -11,10 +11,12 @@
 		027661215B1FFB31280EB524 /* AddGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 145F676673113F0460ED3135 /* AddGameView.swift */; };
 		0F35D4E292BD1ABADECC4C97 /* GameLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 081446DDB50A2E5C04A06B57 /* GameLibrary.swift */; };
 		18F632FF1D3626BE9DFA5D30 /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 720B08E975074959741065A4 /* LibraryView.swift */; };
+		1D1F3159869DE57E40EE8137 /* BattleNetInstallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D865493ADA7B5B82397DB8B /* BattleNetInstallView.swift */; };
 		22B3F6EA4C1D15BE0FF8AC29 /* RemoteCompatibilitySync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 691EE668AE9BE52B8FE01C1D /* RemoteCompatibilitySync.swift */; };
 		36F8AB9E3D35313AC7290D54 /* SteamInstallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 303B1661B4694A7C5E8421AA /* SteamInstallView.swift */; };
 		37744626304265771FB92F0D /* SteamScanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F65501B4549F15AA3BB9B1D /* SteamScanView.swift */; };
 		436F33C2B45445386F65A202 /* WineBottleManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CB1178A9C650A8640996EE9 /* WineBottleManager.swift */; };
+		45D07F32A0E9B889AA256FB4 /* BottleValidation.swift in Sources */ = {isa = PBXBuildFile; fileRef = F578D6049B30AD6939A8FF28 /* BottleValidation.swift */; };
 		4B7100D0ED4ADB76B2358DB3 /* DXVKInstaller.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27D121EAC1CB954F1F67E543 /* DXVKInstaller.swift */; };
 		54F8CEA4D19BAFDA8920AAF9 /* WineBottle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B0B36AC8CD829ADFDA5A7EB /* WineBottle.swift */; };
 		559063F5B1AF150B6EDFCB66 /* PreflightView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE36BE39FD1A42F1459CE950 /* PreflightView.swift */; };
@@ -23,6 +25,10 @@
 		5E02F3D8EB87DD0B2700F9F2 /* CompatibilityView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA9BFE6BB347B66ED7D3301D /* CompatibilityView.swift */; };
 		6879CF5B2F73A22951648FFD /* ArtworkManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAF3840156C3B6D08F226D86 /* ArtworkManager.swift */; };
 		6CA1AA01A3B8ADC0BD02E5C1 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0B7CA37C13EEBD5636F5C3C /* SettingsView.swift */; };
+		81D731C8BF9302AEE039338E /* BattleNetSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3E71B2EB505CC4FEDCBC403 /* BattleNetSupport.swift */; };
+		A1D4E52D135B4D6E9F02A401 /* SteamSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1D4E52D135B4D6E9F02A402 /* SteamSupport.swift */; };
+		88F82CD29CEF539D31D2A088 /* BattleNetInstaller.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D33C948C0970F4DBD7F32E1 /* BattleNetInstaller.swift */; };
+		8EF98C130A1286C877272930 /* RuntimePaths.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34F353813C0A34B1A3B57640 /* RuntimePaths.swift */; };
 		90383A36C65154D1364EEEAE /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D44B39CBF6FAA9C12B043157 /* OnboardingView.swift */; };
 		A58FFE0F4A19CABF2100B22A /* GameCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD2F14BBC9F64D8ACFA384E3 /* GameCardView.swift */; };
 		AAAE1A717BC5901DE4B61E66 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 59BA5FF1A9964008020ABEC2 /* Assets.xcassets */; };
@@ -52,14 +58,18 @@
 		27D121EAC1CB954F1F67E543 /* DXVKInstaller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DXVKInstaller.swift; sourceTree = "<group>"; };
 		2D44FBDBC06A56C3CE3F6FC8 /* GameLogManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameLogManager.swift; sourceTree = "<group>"; };
 		303B1661B4694A7C5E8421AA /* SteamInstallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SteamInstallView.swift; sourceTree = "<group>"; };
+		34F353813C0A34B1A3B57640 /* RuntimePaths.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RuntimePaths.swift; sourceTree = "<group>"; };
 		3B0B36AC8CD829ADFDA5A7EB /* WineBottle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WineBottle.swift; sourceTree = "<group>"; };
 		44292369B31162FFD24B53DE /* UpdateChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateChecker.swift; sourceTree = "<group>"; };
 		4F65501B4549F15AA3BB9B1D /* SteamScanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SteamScanView.swift; sourceTree = "<group>"; };
 		59BA5FF1A9964008020ABEC2 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		5D865493ADA7B5B82397DB8B /* BattleNetInstallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BattleNetInstallView.swift; sourceTree = "<group>"; };
 		691EE668AE9BE52B8FE01C1D /* RemoteCompatibilitySync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteCompatibilitySync.swift; sourceTree = "<group>"; };
 		720B08E975074959741065A4 /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
 		73650CD26CC21A24EE33A5A9 /* SteamInstaller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SteamInstaller.swift; sourceTree = "<group>"; };
 		768AF8F8E1F1180722E9DC98 /* BottleDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BottleDetailView.swift; sourceTree = "<group>"; };
+		7D33C948C0970F4DBD7F32E1 /* BattleNetInstaller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BattleNetInstaller.swift; sourceTree = "<group>"; };
+		A1D4E52D135B4D6E9F02A402 /* SteamSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SteamSupport.swift; sourceTree = "<group>"; };
 		8FE9471CEC5EBBE0E3DFABE1 /* Game.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Game.swift; sourceTree = "<group>"; };
 		9E5BFA961682A35E012C3535 /* CompatibilityDB.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompatibilityDB.swift; sourceTree = "<group>"; };
 		9F656DADBEEB41C08C3FD300 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -71,8 +81,10 @@
 		CE4DBAA8E7543AC329D2514A /* GameLogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameLogView.swift; sourceTree = "<group>"; };
 		D44B39CBF6FAA9C12B043157 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		DCF6B5D9CB7E7688D0FAB578 /* GameLauncher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameLauncher.swift; sourceTree = "<group>"; };
+		E3E71B2EB505CC4FEDCBC403 /* BattleNetSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BattleNetSupport.swift; sourceTree = "<group>"; };
 		F0B7CA37C13EEBD5636F5C3C /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		F212C51751A4F92DEB15C627 /* GameOnMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GameOnMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F578D6049B30AD6939A8FF28 /* BottleValidation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BottleValidation.swift; sourceTree = "<group>"; };
 		F5C95889B6776FF3F2AE42B3 /* GamePreflightCheck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GamePreflightCheck.swift; sourceTree = "<group>"; };
 		F95DD025A20098864EE574EA /* SteamGameScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SteamGameScanner.swift; sourceTree = "<group>"; };
 		FAF3840156C3B6D08F226D86 /* ArtworkManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtworkManager.swift; sourceTree = "<group>"; };
@@ -83,6 +95,9 @@
 			isa = PBXGroup;
 			children = (
 				FAF3840156C3B6D08F226D86 /* ArtworkManager.swift */,
+				7D33C948C0970F4DBD7F32E1 /* BattleNetInstaller.swift */,
+				E3E71B2EB505CC4FEDCBC403 /* BattleNetSupport.swift */,
+				F578D6049B30AD6939A8FF28 /* BottleValidation.swift */,
 				9E5BFA961682A35E012C3535 /* CompatibilityDB.swift */,
 				27D121EAC1CB954F1F67E543 /* DXVKInstaller.swift */,
 				DCF6B5D9CB7E7688D0FAB578 /* GameLauncher.swift */,
@@ -91,8 +106,10 @@
 				F5C95889B6776FF3F2AE42B3 /* GamePreflightCheck.swift */,
 				0EF058007AAE25BF9377CBB4 /* GPTKManager.swift */,
 				691EE668AE9BE52B8FE01C1D /* RemoteCompatibilitySync.swift */,
+				34F353813C0A34B1A3B57640 /* RuntimePaths.swift */,
 				F95DD025A20098864EE574EA /* SteamGameScanner.swift */,
 				73650CD26CC21A24EE33A5A9 /* SteamInstaller.swift */,
+				A1D4E52D135B4D6E9F02A402 /* SteamSupport.swift */,
 				44292369B31162FFD24B53DE /* UpdateChecker.swift */,
 				0CB1178A9C650A8640996EE9 /* WineBottleManager.swift */,
 			);
@@ -120,6 +137,7 @@
 			isa = PBXGroup;
 			children = (
 				145F676673113F0460ED3135 /* AddGameView.swift */,
+				5D865493ADA7B5B82397DB8B /* BattleNetInstallView.swift */,
 				768AF8F8E1F1180722E9DC98 /* BottleDetailView.swift */,
 				AEF50E6C1E90C54D8A1D2631 /* BottleListView.swift */,
 				BA9BFE6BB347B66ED7D3301D /* CompatibilityView.swift */,
@@ -256,8 +274,12 @@
 			files = (
 				027661215B1FFB31280EB524 /* AddGameView.swift in Sources */,
 				6879CF5B2F73A22951648FFD /* ArtworkManager.swift in Sources */,
+				1D1F3159869DE57E40EE8137 /* BattleNetInstallView.swift in Sources */,
+				88F82CD29CEF539D31D2A088 /* BattleNetInstaller.swift in Sources */,
+				81D731C8BF9302AEE039338E /* BattleNetSupport.swift in Sources */,
 				ACC8A651C2B528CFEBE56D8C /* BottleDetailView.swift in Sources */,
 				ECDC3B54D524479088BB76E4 /* BottleListView.swift in Sources */,
+				45D07F32A0E9B889AA256FB4 /* BottleValidation.swift in Sources */,
 				FB7C6DA28B94E5063CD96B0D /* CompatibilityDB.swift in Sources */,
 				5E02F3D8EB87DD0B2700F9F2 /* CompatibilityView.swift in Sources */,
 				EC5A3CF8F4242EA515EEB995 /* ContentView.swift in Sources */,
@@ -277,10 +299,12 @@
 				90383A36C65154D1364EEEAE /* OnboardingView.swift in Sources */,
 				559063F5B1AF150B6EDFCB66 /* PreflightView.swift in Sources */,
 				22B3F6EA4C1D15BE0FF8AC29 /* RemoteCompatibilitySync.swift in Sources */,
+				8EF98C130A1286C877272930 /* RuntimePaths.swift in Sources */,
 				6CA1AA01A3B8ADC0BD02E5C1 /* SettingsView.swift in Sources */,
 				DE9F7690DB68950A22E2ED00 /* SteamGameScanner.swift in Sources */,
 				36F8AB9E3D35313AC7290D54 /* SteamInstallView.swift in Sources */,
 				E96D6FFBB03C92A237E7DE58 /* SteamInstaller.swift in Sources */,
+				A1D4E52D135B4D6E9F02A401 /* SteamSupport.swift in Sources */,
 				37744626304265771FB92F0D /* SteamScanView.swift in Sources */,
 				5CE3859840ABEAA1AF548023 /* UpdateChecker.swift in Sources */,
 				54F8CEA4D19BAFDA8920AAF9 /* WineBottle.swift in Sources */,

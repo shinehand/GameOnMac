@@ -4,7 +4,12 @@ import Observation
 @Observable
 @MainActor
 final class WineBottleManager {
+    struct RepairResult {
+        let backupPath: URL?
+    }
+
     var bottles: [WineBottle] = []
+    var lastOperationError: String?
 
     private let fileManager = FileManager.default
     private let encoder: JSONEncoder = {
@@ -23,59 +28,66 @@ final class WineBottleManager {
         loadBottles()
     }
 
-    // GPTK wine64 경로 (앱 번들 우선, fallback: PATH)
-    private static let wine64Path =
-        "/Applications/Game Porting Toolkit.app/Contents/Resources/wine/bin/wine64"
-    private static let gptkExternalLibPath =
-        "/Applications/Game Porting Toolkit.app/Contents/Resources/wine/lib/external"
-
-    func createBottle(name: String, path: URL) async {
+    func createBottle(name: String, path: URL) async -> Bool {
         let trimmedName = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmedName.isEmpty else { return }
+        guard !trimmedName.isEmpty else { return false }
 
-        let bottle = WineBottle(name: trimmedName, path: path)
+        lastOperationError = nil
+
+        let existingBottle = bottles.first(where: { $0.path == path })
+        let bottle = preparedBottle(
+            name: trimmedName,
+            path: path,
+            existingBottle: existingBottle
+        )
 
         do {
             try ensureApplicationSupportDirectory()
-            try fileManager.createDirectory(at: path, withIntermediateDirectories: true, attributes: nil)
+            try await initializeBottle(at: path, architecture: bottle.architecture)
+            upsertBottle(bottle)
+            return true
+        } catch {
+            lastOperationError = error.localizedDescription
+            try? fileManager.removeItem(at: path)
+            NSLog("GameOnMac: failed to create bottle at %@: %@", path.path, error.localizedDescription)
+            return false
+        }
+    }
 
-            // wineboot --init 으로 prefix 초기화 (GUI 없음)
-            let wine64 = fileManager.fileExists(atPath: Self.wine64Path)
-                ? Self.wine64Path : "/usr/local/bin/wine64"
+    func repairBottle(_ bottle: WineBottle) async -> RepairResult? {
+        lastOperationError = nil
 
-            let process = Process()
-            process.executableURL = URL(fileURLWithPath: wine64)
-            process.arguments = ["wineboot", "--init"]
-            process.environment = ProcessInfo.processInfo.environment.merging([
-                "WINEPREFIX": path.path,
-                "WINEARCH": bottle.architecture,
-                "WINEESYNC": "1",
-                "DYLD_FALLBACK_LIBRARY_PATH": Self.gptkExternalLibPath,
-                "WINEDEBUG": "-all"   // 초기화 중 로그 억제
-            ]) { _, new in new }
+        let backupPath = makeBackupPath(for: bottle.path)
+        let hadOriginalFiles = fileManager.fileExists(atPath: bottle.path.path)
+
+        do {
+            try ensureApplicationSupportDirectory()
+
+            if hadOriginalFiles {
+                try fileManager.moveItem(at: bottle.path, to: backupPath)
+            }
 
             do {
-                try process.run()
-                await withCheckedContinuation { continuation in
-                    DispatchQueue.global().async {
-                        process.waitUntilExit()
-                        continuation.resume()
-                    }
-                }
+                try await initializeBottle(at: bottle.path, architecture: bottle.architecture)
             } catch {
-                NSLog("GameOnMac: bottle init failed for %@: %@", path.path, error.localizedDescription)
+                try? fileManager.removeItem(at: bottle.path)
+                if hadOriginalFiles {
+                    try? fileManager.moveItem(at: backupPath, to: bottle.path)
+                }
+                throw error
             }
 
-            if let existingIndex = bottles.firstIndex(where: { $0.path == path }) {
-                bottles[existingIndex] = bottle
-            } else {
-                bottles.append(bottle)
-                bottles.sort { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
-            }
-            saveBottles()
+            upsertBottle(bottle)
+            return RepairResult(backupPath: hadOriginalFiles ? backupPath : nil)
         } catch {
-            NSLog("GameOnMac: failed to create bottle at %@: %@", path.path, error.localizedDescription)
+            lastOperationError = error.localizedDescription
+            NSLog("GameOnMac: failed to repair bottle at %@: %@", bottle.path.path, error.localizedDescription)
+            return nil
         }
+    }
+
+    func bottleIssue(for bottle: WineBottle) -> String? {
+        BottleValidation.issue(for: bottle)?.localizedDescription
     }
 
     func deleteBottle(_ bottle: WineBottle) {
@@ -127,5 +139,108 @@ final class WineBottleManager {
             withIntermediateDirectories: true,
             attributes: nil
         )
+    }
+
+    private func preparedBottle(name: String, path: URL, existingBottle: WineBottle?) -> WineBottle {
+        guard let existingBottle else {
+            return WineBottle(name: name, path: path)
+        }
+
+        return WineBottle(
+            id: existingBottle.id,
+            name: name,
+            path: path,
+            windowsVersion: existingBottle.windowsVersion,
+            architecture: existingBottle.architecture,
+            createdAt: existingBottle.createdAt
+        )
+    }
+
+    private func initializeBottle(at path: URL, architecture: String) async throws {
+        try fileManager.createDirectory(at: path, withIntermediateDirectories: true, attributes: nil)
+
+        guard let wine64 = RuntimePaths.resolvedWine64Path() else {
+            throw NSError(
+                domain: "WineBottleManager",
+                code: 1,
+                userInfo: [NSLocalizedDescriptionKey: "Unable to locate wine64."]
+            )
+        }
+
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: wine64)
+        process.currentDirectoryURL = path
+        process.arguments = ["wineboot", "--init"]
+
+        var environment = ProcessInfo.processInfo.environment.merging([
+            "WINEPREFIX": path.path,
+            "WINEARCH": architecture,
+            "WINEESYNC": "1",
+            "WINEDEBUG": "-all"
+        ]) { _, new in new }
+
+        if let externalLibPath = RuntimePaths.resolvedGPTKExternalLibPath() {
+            environment["DYLD_FALLBACK_LIBRARY_PATH"] = externalLibPath
+        }
+
+        process.environment = environment
+
+        let outputPipe = Pipe()
+        process.standardError = outputPipe
+        process.standardOutput = outputPipe
+
+        try process.run()
+        try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
+            process.terminationHandler = { process in
+                if process.terminationStatus == 0 {
+                    continuation.resume()
+                    return
+                }
+
+                let outputData = outputPipe.fileHandleForReading.readDataToEndOfFile()
+                let outputText = String(decoding: outputData, as: UTF8.self)
+                    .trimmingCharacters(in: .whitespacesAndNewlines)
+                let description = outputText.isEmpty
+                    ? "Bottle initialization failed with exit code \(process.terminationStatus)."
+                    : "Bottle initialization failed with exit code \(process.terminationStatus): \(outputText)"
+
+                continuation.resume(throwing: NSError(
+                    domain: "WineBottleManager",
+                    code: Int(process.terminationStatus),
+                    userInfo: [NSLocalizedDescriptionKey: description]
+                ))
+            }
+        }
+
+        try BottleValidation.validateInitializedBottle(at: path)
+    }
+
+    private func upsertBottle(_ bottle: WineBottle) {
+        if let existingIndex = bottles.firstIndex(where: { $0.path == bottle.path }) {
+            bottles[existingIndex] = bottle
+        } else {
+            bottles.append(bottle)
+        }
+
+        bottles.sort { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
+        saveBottles()
+    }
+
+    private func makeBackupPath(for path: URL) -> URL {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "yyyyMMdd-HHmmss"
+
+        let backupBaseName = "\(path.lastPathComponent)-backup-\(formatter.string(from: Date()))"
+        var candidate = path.deletingLastPathComponent()
+            .appendingPathComponent(backupBaseName, isDirectory: true)
+        var suffix = 2
+
+        while fileManager.fileExists(atPath: candidate.path) {
+            candidate = path.deletingLastPathComponent()
+                .appendingPathComponent("\(backupBaseName)-\(suffix)", isDirectory: true)
+            suffix += 1
+        }
+
+        return candidate
     }
 }

@@ -3,34 +3,53 @@ import SwiftUI
 
 struct BottleListView: View {
     @Environment(WineBottleManager.self) private var wineBottleManager
+    @Binding var activeSection: SidebarItem?
     @State private var showingAddBottle = false
+    @State private var selectedBottleID: UUID?
+
+    private var selectedBottle: WineBottle? {
+        guard let selectedBottleID else { return nil }
+        return wineBottleManager.bottles.first(where: { $0.id == selectedBottleID })
+    }
 
     var body: some View {
-        List {
-            ForEach(wineBottleManager.bottles) { bottle in
-                NavigationLink(destination: BottleDetailView(bottle: bottle)) {
+        HSplitView {
+            List(selection: $selectedBottleID) {
+                ForEach(wineBottleManager.bottles) { bottle in
                     BottleRow(bottle: bottle)
+                        .tag(Optional(bottle.id))
+                        .contextMenu {
+                            Button(role: .destructive) {
+                                wineBottleManager.deleteBottle(bottle)
+                            } label: {
+                                Label("Delete", systemImage: "trash")
+                            }
+                        }
                 }
-                .contextMenu {
-                    Button(role: .destructive) {
-                        wineBottleManager.deleteBottle(bottle)
-                    } label: {
-                        Label("Delete", systemImage: "trash")
-                    }
+                .onDelete(perform: deleteBottles)
+            }
+            .frame(minWidth: 280, idealWidth: 320, maxWidth: 420)
+
+            Group {
+                if let selectedBottle {
+                    BottleDetailView(bottle: selectedBottle, activeSection: $activeSection)
+                } else if wineBottleManager.bottles.isEmpty {
+                    ContentUnavailableView(
+                        "No Bottles",
+                        systemImage: "shippingbox",
+                        description: Text("Create a Wine bottle to isolate prefixes and per-game settings.")
+                    )
+                } else {
+                    ContentUnavailableView(
+                        "Select a Bottle",
+                        systemImage: "shippingbox",
+                        description: Text("Choose a bottle to inspect tools, runtimes, and installers.")
+                    )
                 }
             }
-            .onDelete(perform: deleteBottles)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
-        .overlay {
-            if wineBottleManager.bottles.isEmpty {
-                ContentUnavailableView(
-                    "No Bottles",
-                    systemImage: "shippingbox",
-                    description: Text("Create a Wine bottle to isolate prefixes and per-game settings.")
-                )
-            }
-        }
-        .navigationTitle("Bottles")
+        .navigationTitle(selectedBottle?.name ?? "Bottles")
         .toolbar {
             ToolbarItem {
                 Button {
@@ -44,11 +63,38 @@ struct BottleListView: View {
             AddBottleSheet()
                 .frame(minWidth: 460, minHeight: 280)
         }
+        .onAppear {
+            synchronizeSelection()
+        }
+        .onChange(of: wineBottleManager.bottles) {
+            synchronizeSelection()
+        }
+    }
+
+    private func synchronizeSelection() {
+        guard !wineBottleManager.bottles.isEmpty else {
+            selectedBottleID = nil
+            return
+        }
+
+        if let selectedBottleID,
+           wineBottleManager.bottles.contains(where: { $0.id == selectedBottleID }) {
+            return
+        }
+
+        selectedBottleID = wineBottleManager.bottles.first?.id
     }
 
     private func deleteBottles(at offsets: IndexSet) {
-        for index in offsets {
-            wineBottleManager.deleteBottle(wineBottleManager.bottles[index])
+        let bottlesToDelete = offsets.map { wineBottleManager.bottles[$0] }
+        let deletedIDs = bottlesToDelete.map(\.id)
+
+        for bottle in bottlesToDelete {
+            wineBottleManager.deleteBottle(bottle)
+        }
+
+        if let selectedBottleID, deletedIDs.contains(selectedBottleID) {
+            self.selectedBottleID = nil
         }
     }
 }
@@ -57,10 +103,11 @@ private struct BottleRow: View {
     let bottle: WineBottle
 
     private var steamInstalled: Bool {
-        FileManager.default.fileExists(
-            atPath: bottle.path.appendingPathComponent(
-                "drive_c/Program Files (x86)/Steam/Steam.exe").path
-        )
+        SteamSupport.isInstalled(in: bottle)
+    }
+
+    private var bottleIssue: BottleValidation.Issue? {
+        BottleValidation.issue(for: bottle)
     }
 
     var body: some View {
@@ -68,6 +115,11 @@ private struct BottleRow: View {
             HStack {
                 Text(bottle.name).font(.headline)
                 Spacer()
+                if let bottleIssue {
+                    Image(systemName: "exclamationmark.triangle.fill")
+                        .foregroundStyle(.orange)
+                        .help(bottleIssue.localizedDescription)
+                }
                 if steamInstalled {
                     Image(systemName: "s.circle.fill")
                         .foregroundStyle(.blue)
@@ -127,6 +179,12 @@ private struct AddBottleSheet: View {
                 }
             }
 
+            if let error = wineBottleManager.lastOperationError {
+                Label(error, systemImage: "xmark.circle.fill")
+                    .font(.caption)
+                    .foregroundStyle(.red)
+            }
+
             Spacer()
 
             HStack {
@@ -146,9 +204,14 @@ private struct AddBottleSheet: View {
                     )
                     isCreating = true
                     Task {
-                        await wineBottleManager.createBottle(name: sanitizedName, path: bottleURL)
+                        let didCreate = await wineBottleManager.createBottle(
+                            name: sanitizedName,
+                            path: bottleURL
+                        )
                         isCreating = false
-                        dismiss()
+                        if didCreate {
+                            dismiss()
+                        }
                     }
                 }) {
                     if isCreating {

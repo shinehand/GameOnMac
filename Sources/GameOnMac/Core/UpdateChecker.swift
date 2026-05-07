@@ -48,7 +48,7 @@ final class UpdateChecker {
 
     private static let currentVersion = "0.1.0"
     // GitHub 저장소 주소 (추후 실제 주소로 변경)
-    private static let repoAPI = "https://api.github.com/repos/GameOnMac/GameOnMac/releases/latest"
+    private static let repoAPI = "https://api.github.com/repos/shinehand/GameOnMac/releases/latest"
 
     func checkForUpdates() async {
         state = .checking

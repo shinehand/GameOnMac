@@ -8,6 +8,7 @@ final class SteamInstaller {
         case idle
         case downloading(progress: Double)
         case installing
+        case configuring(String)
         case done
         case failed(String)
     }
@@ -15,23 +16,20 @@ final class SteamInstaller {
     var state: State = .idle
 
     private static let steamInstallerURL = "https://cdn.akamai.steamstatic.com/client/installer/SteamSetup.exe"
-    private static let wine64Path =
-        "/Applications/Game Porting Toolkit.app/Contents/Resources/wine/bin/wine64"
-    private static let gptkExternalLibPath =
-        "/Applications/Game Porting Toolkit.app/Contents/Resources/wine/lib/external"
-
     /// Steam이 이미 설치되어 있는지 확인
     func isSteamInstalled(in bottle: WineBottle) -> Bool {
-        let steamExe = bottle.path
-            .appendingPathComponent("drive_c/Program Files (x86)/Steam/Steam.exe")
-        return FileManager.default.fileExists(atPath: steamExe.path)
+        SteamSupport.isInstalled(in: bottle)
+    }
+
+    func installationIssue(in bottle: WineBottle) -> String? {
+        BottleValidation.issue(for: bottle)?.localizedDescription
     }
 
     /// Steam 설치: 다운로드 → Wine으로 silent install
     func install(into bottle: WineBottle) async {
-        state = .downloading(progress: 0)
-
         do {
+            try BottleValidation.validateSteamCompatible(bottle)
+            state = .downloading(progress: 0)
             let installerURL = try await downloadSteamInstaller { [weak self] progress in
                 Task { @MainActor in
                     self?.state = .downloading(progress: progress)
@@ -40,6 +38,15 @@ final class SteamInstaller {
 
             state = .installing
             try await runSteamInstaller(at: installerURL, bottle: bottle)
+            guard isSteamInstalled(in: bottle) else {
+                throw NSError(
+                    domain: "SteamInstaller",
+                    code: 2,
+                    userInfo: [NSLocalizedDescriptionKey: "Steam installer finished, but Steam.exe was not found in the bottle."]
+                )
+            }
+            state = .configuring("Preparing a compatible Steam client…")
+            try await SteamSupport.repairCompatibility(in: bottle)
             try? FileManager.default.removeItem(at: installerURL)
             state = .done
         } catch {
@@ -66,7 +73,9 @@ final class SteamInstaller {
 
         var downloaded: Int64 = 0
         var buffer = Data()
-        buffer.reserveCapacity(Int(min(total, 1024 * 1024 * 64)))
+        if total > 0 {
+            buffer.reserveCapacity(Int(min(total, 1024 * 1024 * 64)))
+        }
 
         for try await byte in asyncBytes {
             buffer.append(byte)
@@ -81,11 +90,17 @@ final class SteamInstaller {
     }
 
     private func runSteamInstaller(at installerURL: URL, bottle: WineBottle) async throws {
-        let wine64 = FileManager.default.fileExists(atPath: Self.wine64Path)
-            ? Self.wine64Path : "/usr/local/bin/wine64"
+        guard let wine64 = RuntimePaths.resolvedWine64Path() else {
+            throw NSError(
+                domain: "SteamInstaller",
+                code: 1,
+                userInfo: [NSLocalizedDescriptionKey: "Unable to locate wine64."]
+            )
+        }
 
         let process = Process()
         process.executableURL = URL(fileURLWithPath: wine64)
+        process.currentDirectoryURL = bottle.path
         // /S = silent install, /D = install dir (Windows path)
         let steamInstallDir = "C:\\Program Files (x86)\\Steam"
         process.arguments = [
@@ -93,13 +108,23 @@ final class SteamInstaller {
             "/S",
             "/D=\(steamInstallDir)"
         ]
-        process.environment = ProcessInfo.processInfo.environment.merging([
+
+        var environment = ProcessInfo.processInfo.environment.merging([
             "WINEPREFIX": bottle.path.path,
             "WINEARCH": bottle.architecture,
             "WINEESYNC": "1",
-            "DYLD_FALLBACK_LIBRARY_PATH": Self.gptkExternalLibPath,
             "WINEDEBUG": "-all"
         ]) { _, new in new }
+
+        if let externalLibPath = RuntimePaths.resolvedGPTKExternalLibPath() {
+            environment["DYLD_FALLBACK_LIBRARY_PATH"] = externalLibPath
+        }
+
+        process.environment = environment
+
+        let stderrPipe = Pipe()
+        process.standardError = stderrPipe
+        process.standardOutput = stderrPipe
 
         try process.run()
         try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
@@ -107,10 +132,16 @@ final class SteamInstaller {
                 if p.terminationStatus == 0 {
                     continuation.resume()
                 } else {
+                    let stderrData = stderrPipe.fileHandleForReading.readDataToEndOfFile()
+                    let stderrText = String(decoding: stderrData, as: UTF8.self)
+                        .trimmingCharacters(in: .whitespacesAndNewlines)
+                    let description = stderrText.isEmpty
+                        ? "Steam installer exited with code \(p.terminationStatus)"
+                        : "Steam installer exited with code \(p.terminationStatus): \(stderrText)"
                     continuation.resume(throwing: NSError(
                         domain: "SteamInstaller",
                         code: Int(p.terminationStatus),
-                        userInfo: [NSLocalizedDescriptionKey: "Steam installer exited with code \(p.terminationStatus)"]
+                        userInfo: [NSLocalizedDescriptionKey: description]
                     ))
                 }
             }

@@ -14,25 +14,20 @@ final class GameLauncher {
     ) async throws {
         if isRunning(game: game) { return }
 
-        let wineBinaryURL = URL(fileURLWithPath: gptkPath).appendingPathComponent("bin/wine64")
-        let executableURL = FileManager.default.fileExists(atPath: wineBinaryURL.path)
-            ? wineBinaryURL
-            : URL(fileURLWithPath: "/usr/local/bin/wine64")
+        guard let wine64Path = RuntimePaths.resolvedWine64Path(explicitGPTKPath: gptkPath) else {
+            throw NSError(
+                domain: "GameLauncher",
+                code: 1,
+                userInfo: [NSLocalizedDescriptionKey: "Unable to locate wine64."]
+            )
+        }
 
         let process = Process()
-        process.executableURL = executableURL
+        process.executableURL = URL(fileURLWithPath: wine64Path)
         process.currentDirectoryURL = bottle.path
         process.arguments = [game.executablePath]
 
-        // D3DMetal 경로
-        let externalLibPath = URL(fileURLWithPath: gptkPath)
-            .appendingPathComponent("lib/external").path
-        var dyldPaths = [externalLibPath]
-        if let existing = ProcessInfo.processInfo.environment["DYLD_LIBRARY_PATH"] {
-            dyldPaths.append(existing)
-        }
-
-        process.environment = ProcessInfo.processInfo.environment.merging([
+        var environment = ProcessInfo.processInfo.environment.merging([
             "WINEPREFIX": bottle.path.path,
             "WINEARCH": bottle.architecture,
             "WINEESYNC": game.launchOptions.disableESync ? "0" : "1",
@@ -40,15 +35,24 @@ final class GameLauncher {
             "D3DM_SUPPORT_DXR": game.launchOptions.enableDXR ? "1" : "0",
             "ROSETTA_ADVERTISE_AVX": game.launchOptions.enableAVX ? "1" : "0",
             "D3DM_ENABLE_METALFX": game.launchOptions.enableMetalFX ? "1" : "0",
-            "DYLD_LIBRARY_PATH": dyldPaths.joined(separator: ":"),
-            "DYLD_FALLBACK_LIBRARY_PATH": externalLibPath,
             "WINEDEBUG": "err+all,warn+all"  // 에러/경고만 캡처
         ]) { _, new in new }
 
-        // 로그 캡처를 위한 파이프 연결
+        if let externalLibPath = RuntimePaths.resolvedGPTKExternalLibPath(explicitGPTKPath: gptkPath) {
+            var dyldPaths = [externalLibPath]
+            if let existing = ProcessInfo.processInfo.environment["DYLD_LIBRARY_PATH"] {
+                dyldPaths.append(existing)
+            }
+            environment["DYLD_LIBRARY_PATH"] = dyldPaths.joined(separator: ":")
+            environment["DYLD_FALLBACK_LIBRARY_PATH"] = externalLibPath
+        }
+
+        process.environment = environment
+
+        // stdout를 읽지 않으면 버퍼가 차서 프로세스가 멎을 수 있으므로 stderr 파이프에 합칩니다.
         let stderrPipe = Pipe()
         process.standardError = stderrPipe
-        process.standardOutput = Pipe()  // stdout도 캡처 (버림)
+        process.standardOutput = stderrPipe
 
         try process.run()
         runningGames[game.id] = process

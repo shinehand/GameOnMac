@@ -11,6 +11,9 @@ let package = Package(
         .executableTarget(
             name: "GameOnMac",
             path: "Sources/GameOnMac",
+            exclude: [
+                "Resources/Info.plist"
+            ],
             resources: [
                 .process("Resources/Assets.xcassets")
             ],

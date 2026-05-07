@@ -30,6 +30,10 @@ final class RemoteCompatibilitySync {
             let decoder = JSONDecoder()
             let remote = try decoder.decode([CompatibilityDB.Entry].self, from: data)
             merge(remote: remote)
+            try? FileManager.default.createDirectory(
+                at: Self.cacheFile.deletingLastPathComponent(),
+                withIntermediateDirectories: true
+            )
             try? data.write(to: Self.cacheFile)
             state = .synced(Date())
         } catch {
